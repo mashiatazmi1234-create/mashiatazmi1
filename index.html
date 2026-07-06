@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mashiat Azmi — Reporter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #F5F1E8;
+    --paper-dim: #EAE4D4;
+    --ink: #1C2733;
+    --ink-soft: #4A5763;
+    --rule: #C9BFA5;
+    --press-red: #B23A2E;
+    --dhaka-gold: #B4863A;
+    --white: #FFFDF8;
+
+    --font-display: 'Barlow Condensed', sans-serif;
+    --font-body: 'Source Serif 4', serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.6;
+  }
+
+  a{ color: inherit; }
+
+  .wrap{
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ===== MASTHEAD ===== */
+  .masthead{
+    border-bottom: 3px solid var(--ink);
+    padding: 28px 0 16px;
+  }
+  .masthead-top{
+    display:flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .nameplate{
+    text-align:center;
+  }
+  .nameplate h1{
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(48px, 10vw, 92px);
+    letter-spacing: 0.01em;
+    margin: 0;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+  .nameplate .tagline{
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(14px, 2.4vw, 19px);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--press-red);
+    margin-top: 6px;
+  }
+  .nameplate .subline{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+
+  /* ===== WIRE TICKER ===== */
+  .ticker{
+    background: var(--ink);
+    color: var(--paper);
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+  }
+  .ticker::before{
+    content: "WIRE";
+    position: absolute;
+    left:0; top:0; bottom:0;
+    background: var(--press-red);
+    color: var(--white);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    display:flex;
+    align-items:center;
+    padding: 0 12px;
+    z-index: 2;
+  }
+  .ticker-track{
+    display:inline-block;
+    padding-left: 100%;
+    animation: scroll-left 42s linear infinite;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: 10px 0;
+    padding-left: 100%;
+  }
+  .ticker-track span{ margin-right: 48px; }
+  .ticker-track span::after{ content: "◆"; color: var(--dhaka-gold); margin-left: 48px; }
+  @keyframes scroll-left{
+    0%{ transform: translateX(0); }
+    100%{ transform: translateX(-100%); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ticker-track{ animation: none; padding-left: 130px; }
+  }
+
+  /* ===== SECTION SHELL ===== */
+  section{
+    padding: 56px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  section:last-of-type{ border-bottom: none; }
+
+  .section-label{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--press-red);
+    margin-bottom: 6px;
+  }
+  h2.section-title{
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: clamp(28px, 4vw, 40px);
+    letter-spacing: 0.01em;
+    margin: 0 0 28px;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 12px;
+  }
+
+  .dateline{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .dateline b{ color: var(--ink); }
+
+  /* ===== BYLINE / BIO ===== */
+  .bio-grid{
+    display:grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 40px;
+  }
+  .bio p{ font-size: 17px; margin: 0 0 16px; }
+  .drop-cap::first-letter{
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 58px;
+    float:left;
+    line-height: 0.8;
+    padding: 4px 8px 0 0;
+    color: var(--press-red);
+  }
+  .beat-card{
+    background: var(--white);
+    border: 1px solid var(--rule);
+    padding: 20px 22px;
+  }
+  .beat-card h3{
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 18px;
+    margin: 0 0 12px;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 8px;
+  }
+  .beat-card ul{ margin:0; padding-left: 18px; font-size: 15px; }
+  .beat-card li{ margin-bottom: 8px; }
+
+  /* ===== EXPERIENCE ===== */
+  .entry{
+    display:grid;
+    grid-template-columns: 190px 1fr;
+    gap: 22px;
+    padding: 20px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .entry:first-of-type{ border-top: none; }
+  .entry-when{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding-top: 4px;
+  }
+  .entry-role{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 21px;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    margin: 0 0 2px;
+  }
+  .entry-org{
+    font-size: 15px;
+    color: var(--ink-soft);
+    font-style: italic;
+    margin: 0 0 8px;
+  }
+  .entry-desc{ font-size: 15.5px; margin:0; }
+
+  /* ===== EDUCATION ===== */
+  .edu-card{
+    background: var(--white);
+    border: 1px solid var(--rule);
+    padding: 22px 24px;
+    margin-bottom: 18px;
+  }
+  .edu-card h3{
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-size: 20px;
+    letter-spacing: 0.02em;
+    margin: 0 0 4px;
+  }
+  .edu-meta{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-bottom: 10px;
+  }
+  .edu-card ul{ margin: 8px 0 0; padding-left: 18px; font-size: 15px; }
+  .edu-card li{ margin-bottom: 6px; }
+
+  /* ===== SKILLS ===== */
+  .skills-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .skill-col h3{
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-size: 16px;
+    letter-spacing: 0.08em;
+    color: var(--press-red);
+    margin: 0 0 12px;
+  }
+  .tag-list{ display:flex; flex-wrap: wrap; gap: 8px; }
+  .tag{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    border: 1px solid var(--ink);
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+  .lang-row{ margin-top: 14px; font-size: 14px; }
+
+  /* ===== CLIPS ===== */
+  .clips-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 32px;
+  }
+  .clip{
+    padding: 16px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .clip:nth-child(1), .clip:nth-child(2){ border-top:none; }
+  .clip-cat{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--dhaka-gold);
+    margin-bottom: 4px;
+  }
+  .clip a{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 18px;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color .15s ease, color .15s ease;
+  }
+  .clip a:hover{ border-color: var(--press-red); color: var(--press-red); }
+  .clip p{ font-size: 14px; color: var(--ink-soft); margin: 6px 0 0; }
+
+  /* ===== TOOLS OF THE TRADE (kept, refreshed) ===== */
+  .tools-hint{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin: -14px 0 22px;
+  }
+  .tools-grid{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  .tool{
+    position: relative;
+    text-align:center;
+    padding: 22px 10px 26px;
+    border: 1px solid var(--rule);
+    background: var(--white);
+    font-family: inherit;
+    color: inherit;
+    cursor: pointer;
+    transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+  }
+  .tool:hover{
+    border-color: var(--press-red);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(28,39,51,0.10);
+  }
+  .tool[aria-expanded="true"]{
+    border-color: var(--ink);
+    background: var(--paper-dim);
+  }
+  .tool .icon{
+    font-size: 28px;
+    margin-bottom: 10px;
+    transition: transform .2s ease;
+  }
+  .tool:hover .icon{ transform: scale(1.12) rotate(-4deg); }
+  .tool h4{
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    margin: 0 0 4px;
+  }
+  .tool p{ font-size: 12.5px; color: var(--ink-soft); margin:0; }
+  .tool-caret{
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--press-red);
+    transition: transform .2s ease;
+  }
+  .tool[aria-expanded="true"] .tool-caret{ transform: rotate(45deg); }
+
+  .tool-panels{ margin-top: 4px; }
+  .tool-panel{
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .3s ease;
+  }
+  .tool-panel.open{ max-height: 220px; }
+  #panel-mic.open{ max-height: 300px; }
+  .tool-panel-inner{
+    border: 1px solid var(--rule);
+    border-top: none;
+    background: var(--white);
+    padding: 18px 22px;
+    margin-top: -1px;
+  }
+  .tool-panel-inner a{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 17px;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color .15s ease, color .15s ease;
+  }
+  .tool-panel-inner a:hover{ border-color: var(--press-red); color: var(--press-red); }
+  .tool-panel-inner p{ font-size: 14px; color: var(--ink-soft); margin: 6px 0 0; }
+
+  /* ===== FOOTER / CONTACT ===== */
+  footer{
+    background: var(--ink);
+    color: var(--paper);
+    padding: 44px 0 30px;
+  }
+  footer .wrap{
+    display:flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 28px;
+  }
+  footer h2{
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-size: 30px;
+    margin: 0 0 12px;
+  }
+  .contact-list{ list-style:none; padding:0; margin:0; font-size: 15px; }
+  .contact-list li{ margin-bottom: 8px; }
+  .contact-list a{ text-decoration: none; border-bottom: 1px solid var(--dhaka-gold); }
+  .foot-note{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #8A93A0;
+    margin-top: 26px;
+  }
+
+  @media (max-width: 760px){
+    .bio-grid{ grid-template-columns: 1fr; }
+    .skills-grid{ grid-template-columns: 1fr 1fr; }
+    .clips-grid{ grid-template-columns: 1fr; }
+    .clip:nth-child(2){ border-top: 1px solid var(--rule); }
+    .tools-grid{ grid-template-columns: 1fr 1fr; }
+    .entry{ grid-template-columns: 1fr; gap: 6px; }
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--press-red);
+    outline-offset: 3px;
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="nameplate">
+      <h1>Mashiat Azmi</h1>
+      <div class="tagline">Reporter · New York</div>
+      <div class="subline">mazmi1@pride.hofstra.edu &nbsp;·&nbsp; 934-216-6930</div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-label="Recent headlines ticker">
+  <div class="ticker-track">
+    <span>LIRR contract talks stall as deadline nears</span>
+    <span>Roosevelt faces safety-funding cuts amid ICE raid fears</span>
+    <span>Freeport unveils park upgrade plan</span>
+    <span>Inside Freeport's new microgrid push</span>
+    <span>"Big Beautiful Bill" hits home for LI families</span>
+    <span>West Hempstead expands fitness program</span>
+    <span>My Sister's Keeper program launches on LI</span>
+    <span>From church choir to solo artist: a Hofstra profile</span>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- BIO -->
+  <section id="about">
+    <div class="section-label">Byline</div>
+    <h2 class="section-title">The Reporter</h2>
+    <div class="bio-grid">
+      <div class="bio">
+        <p class="drop-cap">Mashiat Azmi is a journalist who reports on the people and decisions shaping local communities — from town-hall votes to the small businesses and artists who give a neighborhood its character. Born and raised in Rajshahi, Bangladesh, she moved to New York to pursue journalism at Hofstra University, where her reporting now spans Long Island's local government, community affairs, and arts &amp; culture beats.</p>
+        <p>Her work has taken her from the Hofstra Votes LIVE election desk to freelance bylines at Herald Community Newspapers, contract election research for the Associated Press, and features for FRONTRUNNER Magazine. She covers stories the way she reads a room — closely, and with the people affected kept in view.</p>
+      </div>
+      <div class="beat-card">
+        <h3>On the Beat</h3>
+        <ul>
+          <li>Local government &amp; civic policy</li>
+          <li>Community issues &amp; public services</li>
+          <li>Arts &amp; culture, features &amp; profiles</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-label">Assignment Desk</div>
+    <h2 class="section-title">Reporting Experience</h2>
+
+    <div class="entry">
+      <div class="entry-when">Apr 2026 — Present</div>
+      <div>
+        <div class="entry-role">Election Web Scraper (Contract)</div>
+        <div class="entry-org">The Associated Press</div>
+        <p class="entry-desc">Supports AP's election desk with contract web-scraping work for election data collection and verification.</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-when">Jan 2026 — Present</div>
+      <div>
+        <div class="entry-role">Freelance Reporter</div>
+        <div class="entry-org">Herald Community Newspapers</div>
+        <p class="entry-desc">Covers local government and community news across Long Island on a freelance basis.</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-when">Nov 2024 — Dec 2025</div>
+      <div>
+        <div class="entry-role">Student Reporter</div>
+        <div class="entry-org">Long Island Advocate</div>
+        <p class="entry-desc">Reported on community issues and local policy; published work covering Long Island neighborhoods.</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-when">May 2025 — Aug 2025</div>
+      <div>
+        <div class="entry-role">Reporting Intern</div>
+        <div class="entry-org">Herald Community Newspapers — Freeport Herald</div>
+        <p class="entry-desc">Reported and wrote stories for the Freeport Herald as part of a newsroom internship.</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-when">Jan 2025 — May 2025</div>
+      <div>
+        <div class="entry-role">College Writer</div>
+        <div class="entry-org">FRONTRUNNER Magazine</div>
+        <p class="entry-desc">Wrote features and profiles, including entertainment and arts &amp; culture coverage.</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-when">May 2025 — Dec 2025</div>
+      <div>
+        <div class="entry-role">Radio Host</div>
+        <div class="entry-org">WRHU — Hofstra University Radio</div>
+        <p class="entry-desc">Held a music programming slot, hosting and producing on-air segments.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-label">Academic Record</div>
+    <h2 class="section-title">Education</h2>
+
+    <div class="edu-card">
+      <h3>M.A. in Journalism</h3>
+      <div class="edu-meta">Hofstra University &nbsp;·&nbsp; 2025 &nbsp;·&nbsp; GPA 3.85</div>
+      <ul>
+        <li>Graduate Research Assistant</li>
+        <li>Reporter &amp; Social Media Writer, Hofstra Votes LIVE (2024)</li>
+        <li>Community reporting published in Long Island Advocate</li>
+        <li>Nominated, National Society of Leadership and Success (NSLS)</li>
+      </ul>
+    </div>
+
+    <div class="edu-card">
+      <h3>B.B.A. in Marketing</h3>
+      <div class="edu-meta">North South University, Bangladesh &nbsp;·&nbsp; 2023</div>
+      <ul>
+        <li>Former Senior Member, NSU Human Resource Club (HRC)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-label">Toolkit</div>
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-col">
+        <h3>Reporting</h3>
+        <div class="tag-list">
+          <span class="tag">News Reporting</span>
+          <span class="tag">Feature Writing</span>
+          <span class="tag">Interviewing</span>
+          <span class="tag">Beat Reporting</span>
+          <span class="tag">Fact-Checking</span>
+          <span class="tag">Source Verification</span>
+          <span class="tag">AP Style</span>
+          <span class="tag">Public Records Research</span>
+          <span class="tag">Deadline-Driven Reporting</span>
+        </div>
+      </div>
+      <div class="skill-col">
+        <h3>Multimedia &amp; Digital</h3>
+        <div class="tag-list">
+          <span class="tag">Photojournalism</span>
+          <span class="tag">Multimedia Storytelling</span>
+          <span class="tag">Adobe Creative Suite</span>
+          <span class="tag">Premiere Pro</span>
+          <span class="tag">Canva</span>
+          <span class="tag">SEO Writing</span>
+          <span class="tag">Social Media Publishing</span>
+        </div>
+      </div>
+      <div class="skill-col">
+        <h3>General</h3>
+        <div class="tag-list">
+          <span class="tag">MS Excel</span>
+          <span class="tag">Audience Engagement</span>
+          <span class="tag">AI Tools</span>
+        </div>
+        <div class="lang-row"><strong>Languages:</strong> English, Bangla</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLS OF THE TRADE -->
+  <section id="tools">
+    <div class="section-label">Field Kit</div>
+    <h2 class="section-title">Tools of the Trade</h2>
+    <p class="tools-hint">Tap a tool to see it in action.</p>
+    <div class="tools-grid">
+
+      <button class="tool" type="button" aria-expanded="false" aria-controls="panel-notebook">
+        <div class="icon">📓</div>
+        <h4>Features &amp; Profiles</h4>
+        <p>Notebook</p>
+        <span class="tool-caret">＋</span>
+      </button>
+
+      <button class="tool" type="button" aria-expanded="false" aria-controls="panel-camera">
+        <div class="icon">📷</div>
+        <h4>Photo Stories</h4>
+        <p>Camera</p>
+        <span class="tool-caret">＋</span>
+      </button>
+
+      <button class="tool" type="button" aria-expanded="false" aria-controls="panel-video">
+        <div class="icon">🎥</div>
+        <h4>Video Reporting</h4>
+        <p>Video Camera</p>
+        <span class="tool-caret">＋</span>
+      </button>
+
+      <button class="tool" type="button" aria-expanded="false" aria-controls="panel-mic">
+        <div class="icon">🎙️</div>
+        <h4>Interviews</h4>
+        <p>Microphone</p>
+        <span class="tool-caret">＋</span>
+      </button>
+    </div>
+
+    <div class="tool-panels">
+      <div class="tool-panel" id="panel-notebook">
+        <div class="tool-panel-inner">
+          <div class="clip-cat">Features &amp; Profiles</div>
+          <a href="https://mashiatazmi1234-create.github.io/mashiatazmi/" target="_blank" rel="noopener">From church choir to solo artist</a>
+          <p>A profile tracing a musician's path, written for FRONTRUNNER Magazine.</p>
+        </div>
+      </div>
+      <div class="tool-panel" id="panel-camera">
+        <div class="tool-panel-inner">
+          <div class="clip-cat">Photo Stories</div>
+          <p>Photojournalism and image-driven storytelling from the field — more clips coming soon.</p>
+        </div>
+      </div>
+      <div class="tool-panel" id="panel-video">
+        <div class="tool-panel-inner">
+          <div class="clip-cat">Video Reporting</div>
+          <p>Multimedia and video segments produced alongside print reporting — more clips coming soon.</p>
+        </div>
+      </div>
+      <div class="tool-panel" id="panel-mic">
+        <div class="tool-panel-inner">
+          <div class="clip-cat">Interviews</div>
+          <p>On-record conversations with sources, officials, and subjects.</p>
+          <audio controls preload="none" style="width:100%; margin-top:10px;">
+            <source src="PODCAST.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIPS -->
+  <section id="clips">
+    <div class="section-label">Selected Clips</div>
+    <h2 class="section-title">Clippings</h2>
+    <div class="clips-grid">
+
+      <div class="clip">
+        <div class="clip-cat">Local Government</div>
+        <a href="https://mashiatazmi1234-create.github.io/mashiatazmi/" target="_blank" rel="noopener">LIRR contract negotiations near deadline</a>
+        <p>Coverage of stalled labor talks affecting Long Island Rail Road riders.</p>
+      </div>
+
+      <div class="clip">
+        <div class="clip-cat">Community / Policy</div>
+        <a href="https://mashiatazmi1234-create.github.io/mashiatazmi/" target="_blank" rel="noopener">Roosevelt faces safety-fund cuts amid ICE raid fears</a>
+        <p>Reporting on how federal funding shifts and immigration enforcement are affecting one community.</p>
+      </div>
+
+      <div class="clip">
+        <div class="clip-cat">Community / Policy</div>
+        <a href="https://mashiatazmi1234-create.github.io/mashiatazmi/" target="_blank" rel="noopener">Freeport unveils park upgrade plan</a>
+        <p>A look at planned improvements to Freeport's public parks.</p>
+      </div>
+
+      <div class="clip">
+        <div class="clip-cat">Local Government</div>
+        <a href="https://mashiatazmi1234-create.github.io/mashiatazmi/" target="_blank" rel="noopener">Inside Freeport's new microgrid initiative</a>
+        <p>Reporting on the village's push toward a local microgrid.</p>
+      </div>
+
+      <div class="clip">
+        <div class="clip-cat">Portfolio</div>
+        <a href="https://mashiatazmi1234-create.github.io/mashiatazmi/" target="_blank" rel="noopener">How the "Big Beautiful Bill" hits home on Long Island</a>
+        <p>Localizing a national policy story for Long Island readers.</p>
+      </div>
+
+      <div class="clip">
+        <div class="clip-cat">Community / Policy</div>
+        <a href="https://mashiatazmi1234-create.github.io/mashiatazmi/" target="_blank" rel="noopener">West Hempstead expands its fitness program</a>
+        <p>Coverage of a community wellness initiative's expansion.</p>
+      </div>
+
+      <div class="clip">
+        <div class="clip-cat">Community / Policy</div>
+        <a href="https://mashiatazmi1234-create.github.io/mashiatazmi/" target="_blank" rel="noopener">My Sister's Keeper program launches on Long Island</a>
+        <p>A profile of a new mentorship program for young women.</p>
+      </div>
+
+      <div class="clip">
+        <div class="clip-cat">Arts &amp; Culture</div>
+        <a href="https://mashiatazmi1234-create.github.io/mashiatazmi/" target="_blank" rel="noopener">From church choir to solo artist</a>
+        <p>A FRONTRUNNER Magazine profile tracing a musician's path.</p>
+      </div>
+
+      <div class="clip">
+        <div class="clip-cat">Portfolio</div>
+        <a href="https://mashiatazmi1234-create.github.io/mashiatazmi/" target="_blank" rel="noopener">Ethics &amp; Legal Issues in Journalism</a>
+        <p>A student portfolio project examining ethics and media law.</p>
+      </div>
+
+      <div class="clip">
+        <div class="clip-cat">Essay</div>
+        <a href="#" target="_blank" rel="noopener">Medium essay</a>
+        <p>Personal essay writing outside the newsroom.</p>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h2>Get in touch</h2>
+      <ul class="contact-list">
+        <li>📍 Jamaica Hillside, New York</li>
+        <li>✉️ <a href="mailto:mazmi1@pride.hofstra.edu">mazmi1@pride.hofstra.edu</a></li>
+        <li>📞 934-216-6930</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Elsewhere</h2>
+      <ul class="contact-list">
+        <li><a href="#" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="#" target="_blank" rel="noopener">Medium</a></li>
+        <li><a href="https://www.behance.net/mashiatazmi" target="_blank" rel="noopener">Behance</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-note">© <span id="year"></span> Mashiat Azmi. Reporting, always on deadline.</div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  document.querySelectorAll('.tool').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      var isOpen = btn.getAttribute('aria-expanded') === 'true';
+
+      document.querySelectorAll('.tool').forEach(function(other){
+        other.setAttribute('aria-expanded', 'false');
+      });
+      document.querySelectorAll('.tool-panel').forEach(function(p){
+        p.classList.remove('open');
+      });
+
+      if(!isOpen){
+        btn.setAttribute('aria-expanded', 'true');
+        panel.classList.add('open');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
